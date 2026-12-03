@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FormularioPedido from '../components/FormularioPedido.tsx';
+---
+
+<Layout title="Agendar Pedido y Cotización">
+  <div class="container" style="padding-top: 2.5rem; padding-bottom: 4rem;">
+    <div style="margin-bottom: 2rem;">
+      <h1 style="font-size: 2rem; font-weight: 800;">Solicitar Recolección a Domicilio</h1>
+      <p style="color: #64748b;">Completa los datos de tu pedido y procesa tu pago en línea con Stripe con total seguridad.</p>
+    </div>
+    
+    <!-- Isla Interactiva React -->
+    <FormularioPedido client:load />
+  </div>
+</Layout>

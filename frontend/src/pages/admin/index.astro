@@ -1,0 +1,11 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PanelAdmin from '../../components/PanelAdmin.tsx';
+---
+
+<Layout title="Panel Administrativo | Operaciones">
+  <div class="container" style="padding-top: 2.5rem; padding-bottom: 4rem;">
+    <!-- Isla Interactiva React protegida por JWT -->
+    <PanelAdmin client:only="react" />
+  </div>
+</Layout>

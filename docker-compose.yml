@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: lavanderia_express_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: admin_lavanderia
+      POSTGRES_PASSWORD: dev_password_123
+      POSTGRES_DB: lavanderia_express
+    ports:
+      - "5433:5432" # Puerto 5433 para evitar colisiones con otros contenedores locales
+    volumes:
+      - pgdata_lavanderia:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  pgdata_lavanderia:

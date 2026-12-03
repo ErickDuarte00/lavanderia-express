@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import RastrearPedido from '../components/RastrearPedido.tsx';
+---
+
+<Layout title="Rastreo y Seguimiento de Pedido">
+  <div class="container" style="padding-top: 3rem; padding-bottom: 4rem;">
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <h1 style="font-size: 2rem; font-weight: 800;">Rastreo de Pedido en Tiempo Real</h1>
+      <p style="color: #64748b;">Ingresa tu código de seguimiento para conocer el estado y ubicación de tus prendas.</p>
+    </div>
+
+    <!-- Isla Interactiva React con rate limit de API backend -->
+    <RastrearPedido client:load />
+  </div>
+</Layout>
