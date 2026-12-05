@@ -19,7 +19,24 @@ const PORT = process.env.PORT || 4000;
 app.use(helmet({
   contentSecurityPolicy: false,
 }));
-app.use(cors({ origin: process.env.FRONTEND_URL }));
+const allowedOrigins = (process.env.FRONTEND_URL || '')
+  .split(',')
+  .map((o) => o.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin) return callback(null, true);
+    if (
+      allowedOrigins.includes(origin) ||
+      /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin) ||
+      /^http:\/\/localhost:\d+$/i.test(origin)
+    ) {
+      return callback(null, true);
+    }
+    return callback(new Error('Origen no permitido por CORS'));
+  }
+}));
 
 // 1. Webhook Stripe (DEBE ir antes de express.json)
 app.use('/api/webhooks', express.raw({ type: 'application/json' }), webhookRoutes);
