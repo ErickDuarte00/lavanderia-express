@@ -16,6 +16,7 @@ pnpm-debug.log*
 dist/
 .astro/
 .cache/
+.vercel/
 
 # OS / Editor
 .DS_Store

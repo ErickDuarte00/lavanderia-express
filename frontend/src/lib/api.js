@@ -18,9 +18,8 @@ function resolverApiUrl() {
     return envUrl || 'http://localhost:4000/api';
 }
 
-const API_URL = resolverApiUrl();
-
 async function request(endpoint, options = {}) {
+    const API_URL = resolverApiUrl();
     const token = typeof window !== 'undefined' ? localStorage.getItem('le_admin_token') : null;
 
     const headers = {
