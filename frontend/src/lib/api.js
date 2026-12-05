@@ -1,4 +1,11 @@
-const API_URL = import.meta.env.PUBLIC_API_URL || 'http://localhost:4000/api';
+const DEFAULT_PROD_API = 'https://lavanderia-express-fmrs.onrender.com/api';
+const isLocalHost =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
+const API_URL =
+    import.meta.env.PUBLIC_API_URL ||
+    (isLocalHost ? 'http://localhost:4000/api' : DEFAULT_PROD_API);
 
 async function request(endpoint, options = {}) {
     const token = typeof window !== 'undefined' ? localStorage.getItem('le_admin_token') : null;
