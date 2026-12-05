@@ -1,11 +1,24 @@
 const DEFAULT_PROD_API = 'https://lavanderia-express-fmrs.onrender.com/api';
-const isLocalHost =
-    typeof window !== 'undefined' &&
-    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
 
-const API_URL =
-    import.meta.env.PUBLIC_API_URL ||
-    (isLocalHost ? 'http://localhost:4000/api' : DEFAULT_PROD_API);
+function resolverApiUrl() {
+    const envUrl = (import.meta.env.PUBLIC_API_URL || '').trim();
+    const isBrowser = typeof window !== 'undefined';
+    const isLocalHost =
+        isBrowser &&
+        (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
+    // En producción (Vercel), jamás permitir que una variable con localhost rompa la app
+    if (isBrowser && !isLocalHost) {
+        if (envUrl && !envUrl.includes('localhost') && !envUrl.includes('127.0.0.1')) {
+            return envUrl;
+        }
+        return DEFAULT_PROD_API;
+    }
+
+    return envUrl || 'http://localhost:4000/api';
+}
+
+const API_URL = resolverApiUrl();
 
 async function request(endpoint, options = {}) {
     const token = typeof window !== 'undefined' ? localStorage.getItem('le_admin_token') : null;
